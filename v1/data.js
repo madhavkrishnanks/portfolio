@@ -16,7 +16,7 @@ const PROFILE = {
     },
     {
       "label": "Resume",
-      "href": "resume.pdf"
+      "href": "Madhav%20Resume.pdf"
     }
   ]
 };
