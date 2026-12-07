@@ -1,0 +1,13 @@
+# Local source archives & preview snapshots
+portfolio-site.zip
+portfolio-preview (2).html
+v1-source/
+
+# Local IDE & agent workspace metadata
+.agents/
+portfolio.code-workspace
+skills-lock.json
+
+# OS / temp files
+.DS_Store
+Thumbs.db

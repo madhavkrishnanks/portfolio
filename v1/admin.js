@@ -330,6 +330,8 @@ const ABOUT = ${JSON.stringify(clean.ABOUT, null, 2)};
 
 const CUSTOM_SECTIONS = ${JSON.stringify(clean.CUSTOM_SECTIONS || [], null, 2)};
 
+const PAPERS = ${JSON.stringify(clean.PAPERS || [], null, 2)};
+
 if (typeof window !== "undefined") {
   window.PROFILE = PROFILE;
   window.PROJECTS = PROJECTS;
@@ -338,10 +340,11 @@ if (typeof window !== "undefined") {
   window.SKILLS = SKILLS;
   window.ABOUT = ABOUT;
   window.CUSTOM_SECTIONS = CUSTOM_SECTIONS;
+  window.PAPERS = PAPERS;
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { PROFILE, PROJECTS, EXPERIENCE, RECOGNITION, SKILLS, ABOUT, CUSTOM_SECTIONS };
+  module.exports = { PROFILE, PROJECTS, EXPERIENCE, RECOGNITION, SKILLS, ABOUT, PAPERS, CUSTOM_SECTIONS };
 }
 `;
   }
@@ -505,10 +508,12 @@ if (typeof module !== "undefined" && module.exports) {
       RECOGNITION: JSON.parse(JSON.stringify(window.RECOGNITION || [])),
       SKILLS: JSON.parse(JSON.stringify(window.SKILLS || [])),
       ABOUT: JSON.parse(JSON.stringify(window.ABOUT || {})),
-      CUSTOM_SECTIONS: JSON.parse(JSON.stringify(window.CUSTOM_SECTIONS || []))
+      CUSTOM_SECTIONS: JSON.parse(JSON.stringify(window.CUSTOM_SECTIONS || [])),
+      PAPERS: JSON.parse(JSON.stringify(window.PAPERS || []))
     };
 
     renderProjectsTab();
+    renderPapersTab();
     renderCustomSectionsTab();
     renderProfileTab();
     renderExperienceTab();
@@ -568,6 +573,47 @@ if (typeof module !== "undefined" && module.exports) {
   // Project Modal
   let activeProjectIndex = null;
   let activeProjectMedia = [];
+  let activeProjectLinks = [];
+
+  function renderProjectLinksEditor() {
+    const list = document.getElementById("proj-links-list");
+    if (!list) return;
+
+    if (!activeProjectLinks.length) {
+      list.innerHTML = `<div style="font-size: 12px; color: var(--ink-3); font-family: var(--mono);">No links attached. Click '+ Add Link' to attach a deck, doc, or repository.</div>`;
+      return;
+    }
+
+    list.innerHTML = activeProjectLinks.map((lnk, lIdx) => `
+      <div class="form-row" style="grid-template-columns: minmax(120px, 0.7fr) minmax(200px, 1.5fr) auto; align-items: center; gap: 8px;">
+        <input type="text" class="form-control proj-link-label-inp" data-lidx="${lIdx}" value="${esc(lnk.label || "")}" placeholder="Label (e.g. Deck, Repository)">
+        <input type="text" class="form-control proj-link-href-inp" data-lidx="${lIdx}" value="${esc(lnk.href || "")}" placeholder="decks/file.pdf or https://github.com/...">
+        <button type="button" class="btn btn-sm btn-danger btn-del-proj-link" data-lidx="${lIdx}" title="Remove link">✕</button>
+      </div>
+    `).join("");
+
+    list.querySelectorAll(".proj-link-label-inp").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const lIdx = parseInt(inp.dataset.lidx, 10);
+        if (activeProjectLinks[lIdx]) activeProjectLinks[lIdx].label = inp.value;
+      });
+    });
+
+    list.querySelectorAll(".proj-link-href-inp").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const lIdx = parseInt(inp.dataset.lidx, 10);
+        if (activeProjectLinks[lIdx]) activeProjectLinks[lIdx].href = inp.value;
+      });
+    });
+
+    list.querySelectorAll(".btn-del-proj-link").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lIdx = parseInt(btn.dataset.lidx, 10);
+        activeProjectLinks.splice(lIdx, 1);
+        renderProjectLinksEditor();
+      });
+    });
+  }
 
   function openProjectModal(index = null) {
     activeProjectIndex = index;
@@ -588,6 +634,7 @@ if (typeof module !== "undefined" && module.exports) {
       : workingData.PROJECTS[index];
 
     activeProjectMedia = JSON.parse(JSON.stringify(proj.media || []));
+    activeProjectLinks = JSON.parse(JSON.stringify(proj.links || []));
 
     document.getElementById("project-modal-title").textContent = isNew ? "Add New Project" : "Edit Project";
     document.getElementById("proj-title").value = proj.title || "";
@@ -599,9 +646,7 @@ if (typeof module !== "undefined" && module.exports) {
     document.getElementById("proj-body").value = (proj.body || []).join("\n\n");
     document.getElementById("proj-highlights").value = (proj.highlights || []).join("\n");
 
-    const link = (proj.links && proj.links[0]) || {};
-    document.getElementById("proj-link-label").value = link.label || "";
-    document.getElementById("proj-link-href").value = link.href || "";
+    renderProjectLinksEditor();
 
     // Auto-slugify on title change if slug was empty
     const titleInput = document.getElementById("proj-title");
@@ -624,7 +669,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
 
     gallery.innerHTML = activeProjectMedia.map((m, mIdx) => {
-      const src = m.src || "";
+      const src = m.previewUrl || m.src || "";
       const caption = m.caption || "";
       return `
         <div class="media-thumb-card" data-midx="${mIdx}">
@@ -718,6 +763,70 @@ if (typeof module !== "undefined" && module.exports) {
       renderProjectMediaGallery();
       setTimeout(() => { status.textContent = ""; }, 5000);
     }
+  }
+
+  /* ---------- TAB: PAPERS ---------- */
+
+  function renderPapersTab() {
+    const list = document.getElementById("papers-list");
+    if (!list) return;
+
+    if (!workingData.PAPERS.length) {
+      list.innerHTML = `<div style="padding: 20px; text-align: center; color: var(--ink-3);">No papers yet. Click '+ Add Paper' to add one.</div>`;
+      return;
+    }
+
+    list.innerHTML = workingData.PAPERS.map((p, idx) => `
+      <div class="item-row" data-index="${idx}">
+        <div class="item-info">
+          <div class="item-title">
+            <span>${esc(p.title)}</span>
+            <span class="chip" style="font-size: 10px;">${esc(p.pages || "")}</span>
+          </div>
+          <div class="item-meta">${esc(p.summary || "")} · <code>${esc(p.href || "")}</code></div>
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-sm btn-edit-paper" data-index="${idx}">Edit</button>
+          <button class="btn btn-sm btn-danger btn-del-paper" data-index="${idx}">Delete</button>
+        </div>
+      </div>
+    `).join("");
+
+    list.querySelectorAll(".btn-edit-paper").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.dataset.index, 10);
+        const p = workingData.PAPERS[idx];
+        const title = prompt("Paper Title:", p.title || "");
+        if (title === null || !title.trim()) return;
+        const pages = prompt("Page count (e.g. 6 pp):", p.pages || "");
+        if (pages === null) return;
+        const summary = prompt("One-line summary:", p.summary || "");
+        if (summary === null) return;
+        const href = prompt("PDF path or URL (e.g. decks/paper-example.pdf):", p.href || "");
+        if (href === null) return;
+
+        workingData.PAPERS[idx] = {
+          title: title.trim(),
+          pages: pages.trim(),
+          summary: summary.trim(),
+          href: href.trim()
+        };
+        markUnsaved();
+        renderPapersTab();
+        showToast(`Paper "${title.trim()}" updated in draft.`);
+      });
+    });
+
+    list.querySelectorAll(".btn-del-paper").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.dataset.index, 10);
+        if (confirm(`Delete paper "${workingData.PAPERS[idx].title}"?`)) {
+          workingData.PAPERS.splice(idx, 1);
+          markUnsaved();
+          renderPapersTab();
+        }
+      });
+    });
   }
 
   /* ---------- TAB: CUSTOM SECTIONS (e.g. Board Exploration) ---------- */
@@ -930,6 +1039,37 @@ if (typeof module !== "undefined" && module.exports) {
     // Add New Project button
     document.getElementById("btn-add-project").addEventListener("click", () => openProjectModal(null));
 
+    // Add Paper button
+    const addPaperBtn = document.getElementById("btn-add-paper");
+    if (addPaperBtn) {
+      addPaperBtn.addEventListener("click", () => {
+        const title = prompt("Paper Title:");
+        if (!title || !title.trim()) return;
+        const pages = prompt("Page count (e.g. 6 pp):", "5 pp") || "5 pp";
+        const summary = prompt("One-line summary:") || "";
+        const href = prompt("PDF path or URL (e.g. decks/paper-example.pdf):", "decks/") || "";
+
+        workingData.PAPERS.push({
+          title: title.trim(),
+          pages: pages.trim(),
+          summary: summary.trim(),
+          href: href.trim()
+        });
+        markUnsaved();
+        renderPapersTab();
+        showToast(`Paper "${title.trim()}" added to draft.`);
+      });
+    }
+
+    // Add Link inside Project Modal
+    const addProjLinkBtn = document.getElementById("btn-add-proj-link");
+    if (addProjLinkBtn) {
+      addProjLinkBtn.addEventListener("click", () => {
+        activeProjectLinks.push({ label: "", href: "" });
+        renderProjectLinksEditor();
+      });
+    }
+
     // Close Project Modal
     document.getElementById("btn-close-project-modal").addEventListener("click", () => {
       document.getElementById("project-modal").style.display = "none";
@@ -963,9 +1103,9 @@ if (typeof module !== "undefined" && module.exports) {
         .map(s => s.trim())
         .filter(Boolean);
 
-      const linkLabel = document.getElementById("proj-link-label").value.trim();
-      const linkHref = document.getElementById("proj-link-href").value.trim();
-      const links = linkLabel && linkHref ? [{ label: linkLabel, href: linkHref }] : [];
+      const links = activeProjectLinks
+        .map(l => ({ label: (l.label || "").trim(), href: (l.href || "").trim() }))
+        .filter(l => l.label && l.href);
 
       const newProj = {
         slug: slug,
@@ -1144,37 +1284,38 @@ if (typeof module !== "undefined" && module.exports) {
     btn.textContent = "Publishing to GitHub...";
 
     try {
-      // Step 1: Upload any staged photos to images/ in repo
+      // Step 1: Upload any staged photos to v1/images/ in repo
       if (stagedPhotos.length > 0) {
-        showToast(`Uploading ${stagedPhotos.length} photo(s) to GitHub images/...`);
+        showToast(`Uploading ${stagedPhotos.length} photo(s) to GitHub v1/images/...`);
         for (const photo of stagedPhotos) {
+          const repoFilePath = photo.path.startsWith("v1/") ? photo.path : `v1/${photo.path}`;
           try {
             // Check if file exists to get sha if replacing
-            const existing = await GitHubClient.getFile(photo.path);
+            const existing = await GitHubClient.getFile(repoFilePath);
             await GitHubClient.commitFile(
-              photo.path,
+              repoFilePath,
               photo.base64,
-              `Upload portfolio media: ${photo.path} [admin]`,
+              `Upload portfolio media: ${repoFilePath} [admin]`,
               existing ? existing.sha : null
             );
           } catch (err) {
-            console.error(`Failed to upload ${photo.path}:`, err);
+            console.error(`Failed to upload ${repoFilePath}:`, err);
           }
         }
         stagedPhotos = [];
       }
 
-      // Step 2: Fetch current data.js sha
-      showToast("Updating data.js on GitHub main branch...");
-      const current = await GitHubClient.getFile("data.js");
+      // Step 2: Fetch current v1/data.js sha
+      showToast("Updating v1/data.js on GitHub main branch...");
+      const current = await GitHubClient.getFile("v1/data.js");
       const sha = current ? current.sha : null;
 
-      // Step 3: Serialize and commit new data.js
+      // Step 3: Serialize and commit new v1/data.js
       const code = serializeDataJs(workingData);
       const base64Code = utf8ToBase64(code);
 
       await GitHubClient.commitFile(
-        "data.js",
+        "v1/data.js",
         base64Code,
         "Update portfolio content via Admin Studio [skip ci]",
         sha

@@ -120,6 +120,10 @@ const PROJECTS = [
     ],
     "links": [
       {
+        "label": "Deck",
+        "href": "decks/sih-26058-aquachirp.pdf"
+      },
+      {
         "label": "Repository",
         "href": "https://github.com/madhavkrishnanks/SIH26058-Team-Kestrel"
       }
@@ -195,6 +199,74 @@ const PROJECTS = [
       {
         "src": "images/smart-assistive-keyboard-02.webp",
         "caption": "KiCad carrier board layout"
+      },
+      {
+        "src": "images/ut-cheshire-1.webp",
+        "caption": "Cheshire Homes, Thiruvanmiyur"
+      },
+      {
+        "src": "images/ut-cheshire-2.webp",
+        "caption": "Cheshire Homes, Thiruvanmiyur · joystick control"
+      },
+      {
+        "src": "images/ut-cheshire-buttons-3.webp",
+        "caption": "Cheshire Homes, Thiruvanmiyur · button selection"
+      },
+      {
+        "src": "images/ut-cheshire-4.webp",
+        "caption": "Cheshire Homes, Thiruvanmiyur"
+      },
+      {
+        "src": "images/ut-cheshire-5.webp",
+        "caption": "Cheshire Homes, Thiruvanmiyur · staff watching a run"
+      },
+      {
+        "src": "images/ut-cheshire-6.webp",
+        "caption": "Cheshire Homes, Thiruvanmiyur · a caretaker at the device"
+      },
+      {
+        "src": "images/ut-satyalok-1.webp",
+        "caption": "Satyalok School for Special Children, Porur"
+      },
+      {
+        "src": "images/ut-satyalok-2.webp",
+        "caption": "Satyalok School for Special Children, Porur"
+      },
+      {
+        "src": "images/ut-satyalok-3.webp",
+        "caption": "Satyalok School for Special Children, Porur"
+      },
+      {
+        "src": "images/ut-satyalok-4.webp",
+        "caption": "Satyalok School, Porur · button press"
+      },
+      {
+        "src": "images/ut-satyalok-5.webp",
+        "caption": "Satyalok School, Porur · joystick control"
+      },
+      {
+        "src": "images/ut-satyalok-6.webp",
+        "caption": "Satyalok School for Special Children, Porur"
+      },
+      {
+        "src": "images/ut-satyalok-7.webp",
+        "caption": "Satyalok School, Porur · joystick control"
+      },
+      {
+        "src": "images/ut-satyalok-8.webp",
+        "caption": "Satyalok School for Special Children, Porur"
+      },
+      {
+        "src": "images/ut-satyalok-9.webp",
+        "caption": "Satyalok School for Special Children, Porur"
+      },
+      {
+        "src": "images/ut-satyalok-10.webp",
+        "caption": "Satyalok School, Porur · a student typing unaided"
+      },
+      {
+        "src": "images/ut-satyalok-11.webp",
+        "caption": "Satyalok School for Special Children, Porur"
       }
     ]
   },
@@ -274,6 +346,10 @@ const PROJECTS = [
     ],
     "links": [
       {
+        "label": "Deck",
+        "href": "decks/sih-26073-skyguard.pdf"
+      },
+      {
         "label": "Repository",
         "href": "https://github.com/madhavkrishnanks/SIH26073-Team-Kestrel"
       }
@@ -321,6 +397,10 @@ const PROJECTS = [
       "SIH 2025, PS 25064 — Government of Kerala, Renewable Energy (hardware)"
     ],
     "links": [
+      {
+        "label": "Deck",
+        "href": "decks/sih-25064-rehost.pdf"
+      },
       {
         "label": "Repository",
         "href": "https://github.com/madhavkrishnanks/REhost"
@@ -408,6 +488,10 @@ const PROJECTS = [
     ],
     "links": [
       {
+        "label": "Documentation",
+        "href": "decks/doc-i2c-ft232r.pdf"
+      },
+      {
         "label": "Repository",
         "href": "https://github.com/madhavkrishnanks/FT232R-I2C-EEPROM"
       }
@@ -454,6 +538,10 @@ const PROJECTS = [
       "Built with SRM Dental College and E-Cell, SRMIST Ramapuram"
     ],
     "links": [
+      {
+        "label": "Documentation",
+        "href": "decks/doc-alginate.pdf"
+      },
       {
         "label": "Repository",
         "href": "https://github.com/madhavkrishnanks/Vibratory_Alginate_Spatula"
@@ -628,7 +716,7 @@ const RECOGNITION = [
     "note": "56 pages on modelling and validating 10+ analog and mixed-signal ICs — NE5532A, MC1495D, LM112, LM12CL, TIP122, TDA2003A, MC1460, MC1408 DAC — with DC sweep, AC response and transient settling test benches.",
     "link": {
       "label": "Read the report",
-      "href": "https://static.fossee.in/fossee/reports-2025/Reports-SLI-Autumn-2025/eSim/4%20Madhavkrishnan_K_S_esim_report%20%281%29.pdf"
+      "href": "decks/report-esim.pdf"
     }
   },
   {
@@ -794,6 +882,39 @@ const ABOUT = {
   ]
 };
 
+const PAPERS = [
+  {
+    "title": "Current Mirror Balancing Circuit for AC LED Lighting",
+    "summary": "BJT current mirrors replicate a reference current across parallel LED strings, so a forward-voltage mismatch stops turning into uneven brightness.",
+    "pages": "6 pp",
+    "href": "decks/paper-current-mirror.pdf"
+  },
+  {
+    "title": "Mazzilli Resonant Converter for High-Efficiency Power Conversion",
+    "summary": "A symmetrical push–pull resonant converter with zero-voltage and zero-current switching, simulated to see where the switching losses go.",
+    "pages": "7 pp",
+    "href": "decks/paper-mazzilli.pdf"
+  },
+  {
+    "title": "SCR-Based Crowbar Circuit for Overvoltage Protection",
+    "summary": "An SCR, a Zener and a fuse that short the rails the moment the supply crosses a threshold, instead of trying to regulate it.",
+    "pages": "6 pp",
+    "href": "decks/paper-scr-crowbar.pdf"
+  },
+  {
+    "title": "Diode-Based Soft Clipper Circuit for Signal Limiting",
+    "summary": "Anti-parallel diodes with a series resistor flatten a waveform at the forward drop: rounded, not chopped.",
+    "pages": "5 pp",
+    "href": "decks/paper-soft-clipper.pdf"
+  },
+  {
+    "title": "Bipolar-to-Unipolar ADC Interface (\"Glue Circuit\")",
+    "summary": "One capacitor and two resistors that centre a bipolar signal inside a microcontroller's unipolar ADC range.",
+    "pages": "5 pp",
+    "href": "decks/paper-bipolar-adc.pdf"
+  }
+];
+
 const CUSTOM_SECTIONS = [
   {
     "id": "board-exploration",
@@ -824,8 +945,9 @@ if (typeof window !== "undefined") {
   window.SKILLS = SKILLS;
   window.ABOUT = ABOUT;
   window.CUSTOM_SECTIONS = CUSTOM_SECTIONS;
+  window.PAPERS = PAPERS;
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { PROFILE, PROJECTS, EXPERIENCE, RECOGNITION, SKILLS, ABOUT, CUSTOM_SECTIONS };
+  module.exports = { PROFILE, PROJECTS, EXPERIENCE, RECOGNITION, SKILLS, ABOUT, PAPERS, CUSTOM_SECTIONS };
 }
