@@ -32,9 +32,11 @@
       "From: " + (g("name") || "anonymous") + nl +
       "Reach me at: " + (g("contact") || "-") + nl +
       "Link: " + (g("link") || "-");
-    location.href = "mailto:" + f.dataset.mail + "?subject=" +
-      encodeURIComponent("A problem for you" + (g("name") ? " \u2014 " + g("name") : "")) +
+    var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+      encodeURIComponent(f.dataset.mail) +
+      "&su=" + encodeURIComponent("A problem for you" + (g("name") ? " \u2014 " + g("name") : "")) +
       "&body=" + encodeURIComponent(body);
+    window.open(gmailUrl, "_blank", "noopener");
   });
 })();
 

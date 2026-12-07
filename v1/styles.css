@@ -216,6 +216,18 @@ img {
   border-radius: 50%;
   background: #2f9e6a;
   box-shadow: 0 0 0 3px rgba(47, 158, 106, 0.16);
+  animation: dot-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes dot-blink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(47, 158, 106, 0.24);
+  }
+  50% {
+    opacity: 0.25;
+    box-shadow: 0 0 0 1px rgba(47, 158, 106, 0.06);
+  }
 }
 
 .hero h1 {
@@ -1006,6 +1018,10 @@ a.v:hover {
   .card:hover .card-media svg {
     transition: none;
     transform: none;
+  }
+
+  .dot {
+    animation: none;
   }
 }
 

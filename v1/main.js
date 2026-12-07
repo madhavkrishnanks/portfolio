@@ -535,9 +535,9 @@
       "<h2>Get in touch.</h2>" +
       '<p class="hero-tagline">The fastest way to reach me is email. I answer everything.</p>' +
       '<div class="contact-rows">' +
-      '<div class="contact-row"><span class="k">Email</span><a class="v" href="mailto:' +
-      esc(P_PROFILE.email) +
-      '">' +
+      '<div class="contact-row"><span class="k">Email</span><a class="v" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=' +
+      encodeURIComponent(P_PROFILE.email) +
+      '" target="_blank" rel="noopener">' +
       esc(P_PROFILE.email) +
       "</a></div>" +
       rows +
