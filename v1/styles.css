@@ -220,10 +220,13 @@ img {
 }
 
 @keyframes dot-blink {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     box-shadow: 0 0 0 3px rgba(47, 158, 106, 0.24);
   }
+
   50% {
     opacity: 0.25;
     box-shadow: 0 0 0 1px rgba(47, 158, 106, 0.06);
